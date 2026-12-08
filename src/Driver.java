@@ -11,17 +11,19 @@ public class Driver {
             System.out.print("> ");
             String input = scanner.nextLine().trim();
 
+            //input exit and the program stops.
             if (input.equalsIgnoreCase("exit")) {
                 System.out.println("Goodbye!");
                 break;
             }
 
+            //if its math it just keeps going.
             if (input.isEmpty()) {
                 continue;
             }
 
             try {
-                // Calling the separate ExpressionEvaluator class
+                // Calls Expression Evaluator
                 double result = ExpressionEvaluator.evaluate(input);
                 System.out.println("Result: " + result + "\n");
             } catch (Exception e) {

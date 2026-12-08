@@ -1,7 +1,9 @@
 public class ExpressionEvaluator {
-    private final String str;
-    private int pos = -1;
-    private int ch;
+    // The three lines below this set up the variables so that it can go through charecter by charecter - MA
+
+    private final String str; // sets the string as final so it cant be changed while it's reading it. -MA
+    private int pos = -1; // Tracks the current position in the string. Starts at -1 so it reads the entire string everytime -MA
+    private int ch; //stores the charecter code. Which in this case is numbers and symbols. -MA
 
     public ExpressionEvaluator(String str) {
         this.str = str;
@@ -10,12 +12,13 @@ public class ExpressionEvaluator {
 
     public static double evaluate(String expression) {
         return new ExpressionEvaluator(expression).parse();
-    }
+    } //creates a new instance of expressesion evaluator using the input of the string in the driver -MA
 
     private void nextChar() {
         ch = (++pos < str.length()) ? str.charAt(pos) : -1;
-    }
+    } //Moves the position up till there is no str left. -MA
 
+    //Function reads the current charecter then goes onto the next
     private boolean eat(int charToEat) {
         while (ch == ' ') nextChar();
         if (ch == charToEat) {
@@ -25,6 +28,7 @@ public class ExpressionEvaluator {
         return false;
     }
 
+    //if a charecter isn't its libaray of either the ch library or the symbols below throws a exception without stopping the program -MA
     public double parse() {
         nextChar();
         double x = parseExpression();
@@ -34,6 +38,7 @@ public class ExpressionEvaluator {
         return x;
     }
 
+    //Handles addition and subtraction when the symbols show up for it
     private double parseExpression() {
         double x = parseTerm();
         for (;;) {
@@ -43,6 +48,7 @@ public class ExpressionEvaluator {
         }
     }
 
+    //Handles times and divide when the symbols show for it
     private double parseTerm() {
         double x = parseFactor();
         for (;;) {
@@ -52,6 +58,7 @@ public class ExpressionEvaluator {
         }
     }
 
+    //handles - or + signs right before a number without a space so -3 or +3
     private double parseFactor() {
         if (eat('+')) return +parseFactor();
         if (eat('-')) return -parseFactor();
@@ -59,6 +66,7 @@ public class ExpressionEvaluator {
         double x;
         int startPos = this.pos;
 
+        //Desinged to handle brackets at the start of an expression so things like ((2+3) * -4) etc however this needs updating to handle brackets anywhere
         if (eat('(')) {
             x = parseExpression();
             if (!eat(')')) throw new RuntimeException("Missing ')'");
