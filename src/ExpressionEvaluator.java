@@ -1,9 +1,9 @@
 public class ExpressionEvaluator {
-    // The three lines below this set up the variables so that it can go through charecter by charecter - MA
+    // The three lines below this set up the variables so that it can go through character by character - MA
 
     private final String str; // sets the string as final so it cant be changed while it's reading it. -MA
     private int pos = -1; // Tracks the current position in the string. Starts at -1 so it reads the entire string everytime -MA
-    private int ch; //stores the charecter code. Which in this case is numbers and symbols. -MA
+    private int ch; //stores the character code. Which in this case is numbers and symbols. -MA
 
     public ExpressionEvaluator(String str) {
         this.str = str;
@@ -12,13 +12,13 @@ public class ExpressionEvaluator {
 
     public static double evaluate(String expression) {
         return new ExpressionEvaluator(expression).parse();
-    } //creates a new instance of expressesion evaluator using the input of the string in the driver -MA
+    } //creates a new instance of expression evaluator using the input of the string in the driver -MA
 
     private void nextChar() {
         ch = (++pos < str.length()) ? str.charAt(pos) : -1;
     } //Moves the position up till there is no str left. -MA
 
-    //Function reads the current charecter then goes onto the next
+    //Function reads the current character then goes onto the next
     private boolean eat(int charToEat) {
         while (ch == ' ') nextChar();
         if (ch == charToEat) {
@@ -28,7 +28,7 @@ public class ExpressionEvaluator {
         return false;
     }
 
-    //if a charecter isn't its libaray of either the ch library or the symbols below throws a exception without stopping the program -MA
+    //if a character isn't its library of either the ch library or the symbols below throws an exception without stopping the program -MA
     public double parse() {
         nextChar();
         double x = parseExpression();
@@ -66,7 +66,7 @@ public class ExpressionEvaluator {
         double x;
         int startPos = this.pos;
 
-        //Desinged to handle brackets at the start of an expression so things like ((2+3) * -4) etc however this needs updating to handle brackets anywhere -MA
+        //Designed to handle brackets at the start of an expression so things like ((2+3) * -4) etc. however this needs updating to handle brackets anywhere -MA
         if (eat('(')) {
             x = parseExpression();
             if (!eat(')')) throw new RuntimeException("Missing ')'");
