@@ -38,7 +38,7 @@ public class ExpressionEvaluator {
         return x;
     }
 
-    //Handles addition and subtraction when the symbols show up for it
+    //Handles addition and subtraction when the symbols show up for it -MA
     private double parseExpression() {
         double x = parseTerm();
         for (;;) {
@@ -48,7 +48,7 @@ public class ExpressionEvaluator {
         }
     }
 
-    //Handles times and divide when the symbols show for it
+    //Handles times and divide when the symbols show for it - MA
     private double parseTerm() {
         double x = parseFactor();
         for (;;) {
@@ -58,7 +58,7 @@ public class ExpressionEvaluator {
         }
     }
 
-    //handles - or + signs right before a number without a space so -3 or +3
+    //handles - or + signs right before a number without a space so -3 or +3 -MA
     private double parseFactor() {
         if (eat('+')) return +parseFactor();
         if (eat('-')) return -parseFactor();
@@ -66,7 +66,7 @@ public class ExpressionEvaluator {
         double x;
         int startPos = this.pos;
 
-        //Desinged to handle brackets at the start of an expression so things like ((2+3) * -4) etc however this needs updating to handle brackets anywhere
+        //Desinged to handle brackets at the start of an expression so things like ((2+3) * -4) etc however this needs updating to handle brackets anywhere -MA
         if (eat('(')) {
             x = parseExpression();
             if (!eat(')')) throw new RuntimeException("Missing ')'");
